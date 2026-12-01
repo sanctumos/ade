@@ -20,6 +20,18 @@
   backdrop-filter: blur(10px);
   flex-shrink: 0;
 }
+
+.chat-broca-upgrade {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 10px 28px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--af-text);
+  background: color-mix(in srgb, var(--af-accent, #c45c26) 12%, var(--af-header-bg, #111));
+  border-bottom: 1px solid var(--af-border-subtle);
+}
+.chat-broca-upgrade[hidden] { display: none !important; }
 .chat-header-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .chat-header .af-nav-toggle { margin: 0; }
 .chat-header-title { min-width: 0; }

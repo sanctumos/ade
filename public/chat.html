@@ -7,7 +7,7 @@
   <title>Chat — Sanctum ADE</title>
   <link rel="stylesheet" href="shell.css" />
   <link rel="stylesheet" href="skins/skins.css" />
-  <link rel="stylesheet" href="chat.css" />
+  <link rel="stylesheet" href="chat.css?v=20261201-broca3" />
 </head>
 <body>
   <div class="af-layout" data-ade-nav="chat">
@@ -43,6 +43,9 @@
           <a href="agent.html" id="config-agent-link" class="af-btn af-btn-secondary af-btn-sm"><span id="config-agent-icon"></span><span>Configure</span></a>
         </div>
       </header>
+      <div id="chat-broca-upgrade" class="chat-broca-upgrade" hidden role="status">
+        Upgrade to Broca 3 — this agent’s Broca isn’t ready for ADE Chat yet (needs Broca 3 with the broca-api mouth). Use <strong>Direct Letta</strong> until then.
+      </div>
       <div id="chat-find" class="chat-find" hidden>
         <label class="visually-hidden" for="chat-find-q">Search this conversation</label>
         <input type="search" class="af-input chat-find-input" id="chat-find-q" placeholder="Search this conversation…" autocomplete="off" />
@@ -121,14 +124,14 @@
     </main>
   </div>
   <!-- ?v= busts browser cache when Message-as / wire helpers change -->
-  <script src="vendor/marked.min.js?v=20261125-broca-bg"></script>
-  <script src="vendor/purify.min.js?v=20261125-broca-bg"></script>
-  <script src="config.js?v=20261125-broca-bg"></script>
-  <script src="tip.js?v=20261125-broca-bg"></script>
-  <script src="app.js?v=20261125-broca-bg"></script>
-  <script src="memory-editor.js?v=20261125-broca-bg"></script>
-  <script src="chat-markdown.js?v=20261125-broca-bg"></script>
-  <script src="chat-sidecar.js?v=20261125-broca-bg"></script>
+  <script src="vendor/marked.min.js?v=20261201-broca3"></script>
+  <script src="vendor/purify.min.js?v=20261201-broca3"></script>
+  <script src="config.js?v=20261201-broca3"></script>
+  <script src="tip.js?v=20261201-broca3"></script>
+  <script src="app.js?v=20261201-broca3"></script>
+  <script src="memory-editor.js?v=20261201-broca3"></script>
+  <script src="chat-markdown.js?v=20261201-broca3"></script>
+  <script src="chat-sidecar.js?v=20261201-broca3"></script>
   <script>
     var AC = window.ADE_CHAT || {
       escHtml: function (s) {
@@ -193,7 +196,7 @@
       return sel && sel.selectedIndex >= 0 && sel.value ? sel.options[sel.selectedIndex].text : 'Agent';
     }
 
-    var chatWire = { available: false, uid: '', mode: 'letta', probeToken: 0, users: [], user: null };
+    var chatWire = { available: false, uid: '', mode: 'letta', probeToken: 0, users: [], user: null, reason: '' };
 
     function userKey(u) {
       if (!u) return '';
@@ -255,10 +258,18 @@
         ' · <span class="af-muted">' + AC.escHtml(wireLabelForMode(chatWire.mode, chatWire.uid)) + '</span>';
     }
 
+    function syncBrocaUpgradeBanner() {
+      var el = document.getElementById('chat-broca-upgrade');
+      if (!el) return;
+      var show = !!(currentAgentId() && chatWire.reason === 'upgrade_broca_3');
+      el.hidden = !show;
+    }
+
     function syncWireSelectUi() {
       var wrap = document.getElementById('chat-wire-wrap');
       var sel = document.getElementById('chat-wire-select');
       if (!wrap || !sel) return;
+      syncBrocaUpgradeBanner();
       if (!chatWire.available) {
         wrap.hidden = true;
         syncUserSelectUi();
@@ -356,6 +367,7 @@
         chatWire.mode = 'letta';
         chatWire.users = [];
         chatWire.user = null;
+        chatWire.reason = '';
         syncWireSelectUi();
         return Promise.resolve();
       }
@@ -363,6 +375,7 @@
         if (token !== chatWire.probeToken || currentAgentId() !== aid) return;
         chatWire.available = !!(info && info.available);
         chatWire.uid = (info && info.uid) || '';
+        chatWire.reason = (info && info.reason) || '';
         if (chatWire.available) {
           var stored = window.ADE.getChatWireMode(aid);
           chatWire.mode = stored === 'letta' ? 'letta' : 'broca';
@@ -385,6 +398,7 @@
         chatWire.mode = 'letta';
         chatWire.users = [];
         chatWire.user = null;
+        chatWire.reason = '';
         syncWireSelectUi();
         applyWireSubtitle();
       });
@@ -402,6 +416,7 @@
         chatWire.available = false;
         chatWire.uid = '';
         chatWire.mode = 'letta';
+        chatWire.reason = '';
         syncWireSelectUi();
         return;
       }

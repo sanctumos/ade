@@ -747,8 +747,9 @@
       } catch (e) { /* ignore */ }
     },
     /**
-     * Probe Registry hive for Broca on this agent (port + not stopped).
-     * That is the UI signal that Broca (+ broca-api plugin path) is wired.
+     * Probe Registry hive for Broca on this agent (port + not stopped),
+     * then confirm the ADE mouth can answer (chat/users). Missing mouth /
+     * auth → upgrade_broca_3 (Broca 3 + broca-api), not a fake “available”.
      */
     probeBrocaWire: function (agentId, agentName) {
       var self = window.ADE;
@@ -771,6 +772,42 @@
         if (typeof v === 'object') return String(v.status || v.value || '');
         return String(v);
       }
+      function mouthCheck(uid, port, actualStatus) {
+        return apiFetch('/v1/sanctum/registry/agents/' + encodeURIComponent(uid) + '/chat/users')
+          .then(function (data) {
+            return {
+              available: true,
+              uid: uid,
+              port: port,
+              actual: actualStatus || 'running',
+              reason: 'ok',
+              users_note: data && data.note ? String(data.note) : ''
+            };
+          })
+          .catch(function (err) {
+            var msg = (err && err.message) ? String(err.message) : String(err);
+            var upgrade = /broca_auth_missing|broca_not_installed|broca_unreachable|broca_users_failed|API 409|API 503|API 502/i.test(msg);
+            if (upgrade) {
+              return {
+                available: false,
+                uid: uid,
+                port: port,
+                actual: actualStatus || '',
+                reason: 'upgrade_broca_3',
+                detail: msg
+              };
+            }
+            /* Registry itself flaky — don't claim Broca wire. */
+            return {
+              available: false,
+              uid: uid,
+              port: port,
+              actual: actualStatus || '',
+              reason: 'registry_unavailable',
+              detail: msg
+            };
+          });
+      }
       return self.resolveRegistryUid(agentId, agentName).then(function (uid) {
         if (!uid) {
           return { available: false, uid: '', reason: 'unmapped' };
@@ -785,7 +822,7 @@
           var actualVal = rows[1];
           var desiredVal = rows[2];
           if (portVal == null && actualVal == null && desiredVal == null) {
-            return { available: false, uid: uid, reason: 'broca_not_installed' };
+            return { available: false, uid: uid, reason: 'upgrade_broca_3' };
           }
           var actualStatus = parseActualStatus(actualVal);
           if (actualStatus === 'stopped' || actualStatus === 'missing'
@@ -801,15 +838,9 @@
             port = parsePort(actualVal.port);
           }
           if (port == null) {
-            return { available: false, uid: uid, reason: 'broca_not_installed' };
+            return { available: false, uid: uid, reason: 'upgrade_broca_3' };
           }
-          return {
-            available: true,
-            uid: uid,
-            port: port,
-            actual: actualStatus || 'running',
-            reason: 'ok'
-          };
+          return mouthCheck(uid, port, actualStatus);
         });
       });
     },
@@ -1055,17 +1086,24 @@
           });
         }).catch(function (err) {
           var msg = (err && err.message) ? String(err.message) : String(err);
-          /* Missing / stopped Broca → honest error, never silent Letta. */
-          if (/API 409/.test(msg) || /broca_not_installed|broca_stopped/.test(msg)) {
-            var friendly = 'Broca is not available for this agent through Registry. '
-              + msg
-              + ' (Chat does not fall back to Letta when Broca is missing.)';
+          /* Missing ADE Broca mouth / stopped Broca → honest error, never silent Letta. */
+          if (/API 409/.test(msg)
+              || /broca_not_installed|broca_stopped|broca_auth_missing|upgrade_broca_3/i.test(msg)) {
+            var friendly = /broca_auth_missing|broca_not_installed|upgrade_broca_3/i.test(msg)
+              ? ('Upgrade to Broca 3 — this agent’s Broca is not ready for ADE Chat '
+                + '(needs Broca 3 with the broca-api mouth). Direct Letta stays available in the wire menu.')
+              : ('Broca is not available for this agent through Registry. '
+                + msg
+                + ' (Chat does not fall back to Letta when Broca is missing.)');
             var e = new Error(friendly);
+            e.adeReason = /broca_auth_missing|broca_not_installed|upgrade_broca_3/i.test(msg)
+              ? 'upgrade_broca_3'
+              : 'broca_unavailable';
             if (handlers.onError) handlers.onError(e);
             throw e;
           }
           /* Registry itself unreachable → labeled Letta. */
-          if (/API 502|API 503|Failed to fetch|NetworkError|broca_auth_missing|ECONNREFUSED/i.test(msg)
+          if (/API 502|API 503|Failed to fetch|NetworkError|ECONNREFUSED/i.test(msg)
               || /registry unavailable|not_found.*registry/i.test(msg)) {
             if (handlers.onWire) handlers.onWire('letta', 'Registry down — Kernel (direct)');
             return self.sendMessagePreferStream(agentId, body, handlers, fetchOpts);
