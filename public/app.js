@@ -1115,10 +1115,40 @@
     },
     isAbortError: isAbortError,
     isStreamTransportError: isStreamTransportError,
+    /**
+     * GET /v1/agents/:id/messages. Some Letta histories 400 the whole window when a
+     * malformed send_message tool call sits inside the requested limit
+     * ("Function call send_message missing message argument"). Step the limit
+     * down so Chat can still show recent messages instead of "History not available".
+     */
     getAgentMessages: function (agentId, params) {
-      var q = '';
-      if (params && Object.keys(params).length) q = '?' + new URLSearchParams(params).toString();
-      return apiFetch('/v1/agents/' + agentId + '/messages' + q);
+      params = params || {};
+      var requested = parseInt(params.limit, 10);
+      if (!requested || requested < 1) requested = 200;
+      var ladder = [requested, 80, 40, 20, 10, 5, 2, 1];
+      var seen = {};
+      var limits = [];
+      ladder.forEach(function (n) {
+        var v = Math.min(requested, n);
+        if (v >= 1 && !seen[v]) { seen[v] = true; limits.push(v); }
+      });
+      function attempt(i) {
+        var lim = limits[i];
+        var q = '?' + new URLSearchParams(Object.assign({}, params, { limit: String(lim) })).toString();
+        return apiFetch('/v1/agents/' + agentId + '/messages' + q).then(function (data) {
+          if (data && typeof data === 'object' && !Array.isArray(data)) data._adeHistoryLimit = lim;
+          else if (Array.isArray(data)) {
+            try { Object.defineProperty(data, '_adeHistoryLimit', { value: lim, enumerable: false }); } catch (e) { /* ignore */ }
+          }
+          return data;
+        }).catch(function (err) {
+          var msg = (err && err.message) ? String(err.message) : String(err);
+          var poison = /API 400/.test(msg) && /send_message missing message argument/i.test(msg);
+          if (poison && i + 1 < limits.length) return attempt(i + 1);
+          throw err;
+        });
+      }
+      return attempt(0);
     },
     getAgentMemory: function (agentId, label) { return apiFetch('/v1/agents/' + agentId + '/core-memory/blocks/' + encodeURIComponent(label || 'persona')); },
     updateAgentMemory: function (agentId, label, body) { return apiFetch('/v1/agents/' + agentId + '/core-memory/blocks/' + encodeURIComponent(label || 'persona'), { method: 'PATCH', body: JSON.stringify(body) }); },

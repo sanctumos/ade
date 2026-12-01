@@ -7,7 +7,7 @@
   <title>Chat — Sanctum ADE</title>
   <link rel="stylesheet" href="shell.css" />
   <link rel="stylesheet" href="skins/skins.css" />
-  <link rel="stylesheet" href="chat.css?v=20261201-broca3" />
+  <link rel="stylesheet" href="chat.css?v=20261201-hist400" />
 </head>
 <body>
   <div class="af-layout" data-ade-nav="chat">
@@ -124,14 +124,14 @@
     </main>
   </div>
   <!-- ?v= busts browser cache when Message-as / wire helpers change -->
-  <script src="vendor/marked.min.js?v=20261201-broca3"></script>
-  <script src="vendor/purify.min.js?v=20261201-broca3"></script>
-  <script src="config.js?v=20261201-broca3"></script>
-  <script src="tip.js?v=20261201-broca3"></script>
-  <script src="app.js?v=20261201-broca3"></script>
-  <script src="memory-editor.js?v=20261201-broca3"></script>
-  <script src="chat-markdown.js?v=20261201-broca3"></script>
-  <script src="chat-sidecar.js?v=20261201-broca3"></script>
+  <script src="vendor/marked.min.js?v=20261201-hist400"></script>
+  <script src="vendor/purify.min.js?v=20261201-hist400"></script>
+  <script src="config.js?v=20261201-hist400"></script>
+  <script src="tip.js?v=20261201-hist400"></script>
+  <script src="app.js?v=20261201-hist400"></script>
+  <script src="memory-editor.js?v=20261201-hist400"></script>
+  <script src="chat-markdown.js?v=20261201-hist400"></script>
+  <script src="chat-sidecar.js?v=20261201-hist400"></script>
   <script>
     var AC = window.ADE_CHAT || {
       escHtml: function (s) {
@@ -1017,7 +1017,13 @@
       return window.ADE.getAgentMessages(aid, { limit: '200' }).then(function(d) {
         var msgs = normalizeMessages(d);
         var fp = historyFingerprint(msgs);
-        historyHint.textContent = msgs.length ? ('Showing last ' + msgs.length + ' messages') : '';
+        var lim = d && d._adeHistoryLimit;
+        if (!msgs.length) historyHint.textContent = '';
+        else if (lim && lim < 200) {
+          historyHint.textContent = 'Showing last ' + msgs.length + ' messages (trimmed — Letta rejected a larger window)';
+        } else {
+          historyHint.textContent = 'Showing last ' + msgs.length + ' messages';
+        }
         /* Skip DOM rebuild when nothing changed — stops the chat blink. */
         if (opts.skipIfUnchanged && fp === lastHistoryFingerprint) return true;
         lastHistoryFingerprint = fp;
