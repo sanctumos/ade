@@ -1116,15 +1116,28 @@
     isAbortError: isAbortError,
     isStreamTransportError: isStreamTransportError,
     /**
-     * GET /v1/agents/:id/messages. Some Letta histories 400 the whole window when a
-     * malformed send_message tool call sits inside the requested limit
-     * ("Function call send_message missing message argument"). Step the limit
-     * down so Chat can still show recent messages instead of "History not available".
+     * GET /v1/agents/:id/messages.
+     *
+     * Broca agents (Candela et al.) call a tool named send_message whose body
+     * kwarg is `text`, not Letta’s default assistant-message kwarg `message`.
+     * With the default conversion, Letta 400s the *entire* history window
+     * ("Function call send_message missing message argument") — ADE then used
+     * to shrink limit until almost nothing remained. Pass tool_kwarg=text so
+     * full history loads; keep a false-conversion + limit ladder as fallback.
      */
     getAgentMessages: function (agentId, params) {
       params = params || {};
       var requested = parseInt(params.limit, 10);
       if (!requested || requested < 1) requested = 200;
+      /* Broca send_message uses kwarg `text`; Letta defaults to `message` and 400s. */
+      var base = Object.assign({
+        assistant_message_tool_name: 'send_message',
+        assistant_message_tool_kwarg: 'text'
+      }, params);
+      var modes = [
+        base,
+        Object.assign({}, base, { use_assistant_message: 'false' })
+      ];
       var ladder = [requested, 80, 40, 20, 10, 5, 2, 1];
       var seen = {};
       var limits = [];
@@ -1132,23 +1145,31 @@
         var v = Math.min(requested, n);
         if (v >= 1 && !seen[v]) { seen[v] = true; limits.push(v); }
       });
-      function attempt(i) {
-        var lim = limits[i];
-        var q = '?' + new URLSearchParams(Object.assign({}, params, { limit: String(lim) })).toString();
+      function fetchAt(mode, lim) {
+        var q = '?' + new URLSearchParams(Object.assign({}, mode, { limit: String(lim) })).toString();
         return apiFetch('/v1/agents/' + agentId + '/messages' + q).then(function (data) {
           if (data && typeof data === 'object' && !Array.isArray(data)) data._adeHistoryLimit = lim;
           else if (Array.isArray(data)) {
             try { Object.defineProperty(data, '_adeHistoryLimit', { value: lim, enumerable: false }); } catch (e) { /* ignore */ }
           }
           return data;
-        }).catch(function (err) {
-          var msg = (err && err.message) ? String(err.message) : String(err);
-          var poison = /API 400/.test(msg) && /send_message missing message argument/i.test(msg);
-          if (poison && i + 1 < limits.length) return attempt(i + 1);
+        });
+      }
+      function isHistoryPoison(err) {
+        var msg = (err && err.message) ? String(err.message) : String(err);
+        return /API 400/.test(msg) && /send_message missing (message|text|content) argument/i.test(msg);
+      }
+      function attempt(modeIdx, limIdx) {
+        var mode = modes[modeIdx];
+        var lim = limits[limIdx];
+        return fetchAt(mode, lim).catch(function (err) {
+          if (!isHistoryPoison(err)) throw err;
+          if (modeIdx + 1 < modes.length) return attempt(modeIdx + 1, limIdx);
+          if (limIdx + 1 < limits.length) return attempt(0, limIdx + 1);
           throw err;
         });
       }
-      return attempt(0);
+      return attempt(0, 0);
     },
     getAgentMemory: function (agentId, label) { return apiFetch('/v1/agents/' + agentId + '/core-memory/blocks/' + encodeURIComponent(label || 'persona')); },
     updateAgentMemory: function (agentId, label, body) { return apiFetch('/v1/agents/' + agentId + '/core-memory/blocks/' + encodeURIComponent(label || 'persona'), { method: 'PATCH', body: JSON.stringify(body) }); },
