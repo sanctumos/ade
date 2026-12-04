@@ -1118,25 +1118,18 @@
     /**
      * GET /v1/agents/:id/messages.
      *
-     * Broca agents (Candela et al.) call a tool named send_message whose body
-     * kwarg is `text`, not Letta’s default assistant-message kwarg `message`.
-     * With the default conversion, Letta 400s the *entire* history window
-     * ("Function call send_message missing message argument") — ADE then used
-     * to shrink limit until almost nothing remained. Pass tool_kwarg=text so
-     * full history loads; keep a false-conversion + limit ladder as fallback.
+     * Broca SEP mid-turn send is `broca_send` (not Letta’s reserved
+     * `send_message`), so default assistant-message conversion is safe.
+     * Keep a short limit ladder + use_assistant_message=false fallback for
+     * unrelated poison rows.
      */
     getAgentMessages: function (agentId, params) {
       params = params || {};
       var requested = parseInt(params.limit, 10);
       if (!requested || requested < 1) requested = 200;
-      /* Broca send_message uses kwarg `text`; Letta defaults to `message` and 400s. */
-      var base = Object.assign({
-        assistant_message_tool_name: 'send_message',
-        assistant_message_tool_kwarg: 'text'
-      }, params);
       var modes = [
-        base,
-        Object.assign({}, base, { use_assistant_message: 'false' })
+        Object.assign({}, params),
+        Object.assign({}, params, { use_assistant_message: 'false' })
       ];
       var ladder = [requested, 80, 40, 20, 10, 5, 2, 1];
       var seen = {};
@@ -1157,7 +1150,7 @@
       }
       function isHistoryPoison(err) {
         var msg = (err && err.message) ? String(err.message) : String(err);
-        return /API 400/.test(msg) && /send_message missing (message|text|content) argument/i.test(msg);
+        return /API 400/.test(msg) && /missing (message|text|content) argument/i.test(msg);
       }
       function attempt(modeIdx, limIdx) {
         var mode = modes[modeIdx];
