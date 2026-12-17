@@ -4,8 +4,8 @@
  */
 (function () {
   var KEY = 'af-skin-comp';
-  var ALLOWED = { hey: 1, ledger: 1, brutalist: 1, obsidian: 1 };
-  var slug = 'hey';
+  var ALLOWED = { sanctum: 1, hey: 1, ledger: 1, brutalist: 1, obsidian: 1 };
+  var slug = 'sanctum';
   try {
     var stored = localStorage.getItem(KEY);
     if (stored && ALLOWED[stored]) slug = stored;

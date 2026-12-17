@@ -1,7 +1,9 @@
 /**
- * Sanctum Skin Lab for ADE — same four slugs as Tasks / CRM / Docket.
+ * Sanctum Skin Lab for ADE — `sanctum` (default, SanctumOS C1+C5) plus the
+ * four Lab slugs shared with Tasks / CRM / Docket.
  * Remaps --af-* (and chat --ade-* aliases) via html[data-skin-comp].
- * Fonts: system stacks only (ADE stays offline / no CDN fonts).
+ * Fonts: Space Grotesk / IBM Plex Sans / IBM Plex Mono load from Google Fonts
+ * in each page head; every stack falls back to system fonts offline.
  */
 
 /* ========== HEY Bold — light, high contrast, electric blue ========== */
@@ -312,6 +314,7 @@ html[data-skin-comp] .chat-msg-toolbar button:hover {
 .af-skin-card strong { display: block; font-size: 13px; margin-bottom: 2px; }
 .af-skin-card span { display: block; font-size: 11.5px; color: var(--af-text-muted); line-height: 1.35; }
 
+.af-skin-card[data-slug="sanctum"] { --sw-a: var(--sx-canvas); --sw-b: var(--sx-steel); --sw-c: var(--sx-orange); }
 .af-skin-card[data-slug="hey"] { --sw-a: #e9edf3; --sw-b: #0047ff; --sw-c: #ffffff; }
 .af-skin-card[data-slug="ledger"] { --sw-a: #faf6ef; --sw-b: #1a1814; --sw-c: #fffdf8; }
 .af-skin-card[data-slug="brutalist"] { --sw-a: #d8d8d6; --sw-b: #000000; --sw-c: #ececea; }
@@ -324,4 +327,529 @@ html[data-skin-comp="brutalist"] .af-skin-card {
 html[data-skin-comp="brutalist"] .af-skin-card,
 html[data-skin-comp="brutalist"] .af-skin-swatch {
   border-radius: 0;
+}
+
+/* ==========================================================================
+   SanctumOS — C1 "Slashdot, Sharpened" + C5 "Modular Forge" (default skin)
+   Steel-blue chrome, 1.5px steel frames, hard offset shadows, press-in
+   controls, orange CTA / active rule. Palette lives in shell.css :root
+   (--sx-*); no literal colours below this line.
+   ========================================================================== */
+html[data-skin-comp="sanctum"] {
+  --af-header-bg: var(--sx-panel);
+  --af-pre-bg: var(--sx-code-bg);
+  --af-pre-fg: var(--sx-code-ink);
+  --af-bg: var(--sx-canvas);
+  --af-bg-elevated: var(--sx-panel);
+  --af-bg-surface: var(--sx-panel);
+  --af-bg-raised: var(--sx-panel-tint);
+  --af-bg-input: var(--sx-panel);
+  --af-border: var(--sx-line);
+  --af-border-strong: var(--sx-frame);
+  --af-border-subtle: var(--sx-strip);
+  --af-text: var(--sx-ink);
+  --af-text-muted: var(--sx-ink-2);
+  --af-text-dim: var(--sx-ink-3);
+  --af-accent: var(--sx-steel);
+  --af-accent-2: var(--sx-teal);
+  --af-accent-strong: var(--sx-steel-deep);
+  --af-accent-dim: var(--sx-steel-wash);
+  --af-accent-ring: var(--sx-ring);
+  --af-grad: linear-gradient(var(--sx-orange), var(--sx-orange));
+  --af-success: var(--sx-ok);
+  --af-warn: var(--sx-amber-ink);
+  --af-danger: var(--sx-danger);
+  --af-radius: 2px;
+  --af-radius-sm: 2px;
+  --af-radius-lg: 3px;
+  --af-shadow: var(--sx-hard);
+  --af-shadow-lg: var(--sx-hard-up);
+  --af-font: var(--sx-body);
+  --af-mono: var(--sx-mono);
+  --af-sidebar-bg: var(--sx-panel);
+  --af-hover-wash: var(--sx-steel-wash);
+  --af-code-bg: var(--sx-code-pill);
+  --af-code-fg: var(--sx-steel-deep);
+  --af-link-hover: var(--sx-link-hover);
+  --af-scrollbar: var(--sx-line-strong);
+  --af-brand-mark-fg: var(--sx-on-orange);
+  --af-glow-a: transparent;
+  --af-glow-b: transparent;
+  --af-on-accent: var(--sx-on-steel);
+  --af-logo-bg: transparent;
+  --af-scrim: var(--sx-scrim);
+  --af-pop-shadow: var(--sx-hard);
+  --ade-user-bubble: var(--sx-steel-wash);
+  --ade-user-border: var(--sx-steel);
+  --ade-link: var(--sx-link);
+  color-scheme: light;
+}
+
+html[data-skin-comp="sanctum"] ::selection { background: var(--sx-amber-wash); }
+html[data-skin-comp="sanctum"] :is(a, button, summary, select, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--sx-focus);
+  outline-offset: 2px;
+}
+html[data-skin-comp="sanctum"] code { border-radius: 2px; border-color: var(--sx-line); }
+
+/* ---------- Sidebar: steel brand bar + crisp white rail ---------- */
+html[data-skin-comp="sanctum"] .af-sidebar {
+  padding: 0 0 12px;
+  background: var(--sx-panel);
+  border-right: var(--sx-bw) solid var(--sx-frame);
+  backdrop-filter: none;
+}
+html[data-skin-comp="sanctum"] .af-brand {
+  gap: 10px;
+  min-height: 62px;
+  margin: 0 0 14px;
+  padding: 12px 10px 12px 12px;
+  background: var(--sx-steel-deep);
+  border-bottom: 2px solid var(--sx-orange);
+}
+html[data-skin-comp="sanctum"] .af-brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 1.5px var(--sx-on-steel-muted);
+}
+html[data-skin-comp="sanctum"] .af-brand-text { gap: 4px; }
+html[data-skin-comp="sanctum"] .af-brand-mark {
+  font: 700 16.5px/1.05 var(--sx-display);
+  letter-spacing: -0.01em;
+  color: var(--sx-on-steel);
+  white-space: nowrap;
+}
+html[data-skin-comp="sanctum"] .af-brand-sub {
+  font: 500 10px/1.1 var(--sx-mono);
+  letter-spacing: 0.08em;
+  color: var(--sx-on-steel-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-skin-comp="sanctum"] .af-sidebar-collapse {
+  width: 30px;
+  height: 30px;
+  border: var(--sx-bw) solid var(--sx-steel-soft);
+  border-radius: 2px;
+  background: var(--sx-steel);
+  color: var(--sx-on-steel);
+  transition: transform 110ms var(--sx-ease), background-color 110ms linear, border-color 110ms linear;
+}
+html[data-skin-comp="sanctum"] .af-sidebar-collapse:hover {
+  background: var(--sx-steel-ink);
+  border-color: var(--sx-amber);
+  color: var(--sx-on-steel);
+}
+html[data-skin-comp="sanctum"] .af-sidebar-collapse:active { transform: translate(1px, 1px); }
+html[data-skin-comp="sanctum"] .af-sidebar-collapse svg { width: 16px; height: 16px; }
+html[data-skin-comp="sanctum"] .af-brand :focus-visible { outline-color: var(--sx-focus-on-dark); }
+
+html[data-skin-comp="sanctum"] .af-nav { padding: 0 10px; }
+html[data-skin-comp="sanctum"] .af-nav-section {
+  font: 600 10px/1 var(--sx-mono);
+  letter-spacing: 0.14em;
+  color: var(--sx-steel-soft);
+  padding: 0 10px;
+  margin: 6px 0 6px;
+}
+html[data-skin-comp="sanctum"] .af-nav-link {
+  border-radius: 0;
+  padding: 8px 10px 8px 13px;
+  color: var(--sx-ink-2);
+  font-size: 13.5px;
+}
+html[data-skin-comp="sanctum"] .af-nav-link svg { color: var(--sx-steel-soft); opacity: 1; }
+html[data-skin-comp="sanctum"] .af-nav-link:hover { background: var(--sx-steel-wash); color: var(--sx-steel-ink); }
+html[data-skin-comp="sanctum"] .af-nav-link.is-active {
+  background: var(--sx-steel-wash);
+  color: var(--sx-steel-ink);
+  font-weight: 600;
+}
+html[data-skin-comp="sanctum"] .af-nav-link.is-active svg { color: var(--sx-orange-press); }
+html[data-skin-comp="sanctum"] .af-nav-link.is-active::before {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 0;
+  background: var(--sx-orange);
+}
+
+/* Active agent box */
+html[data-skin-comp="sanctum"] .af-sidebar-agent {
+  margin: auto 12px 0 10px;
+  padding: 10px;
+  border-radius: 0;
+  border: var(--sx-bw) solid var(--sx-frame);
+  background: var(--sx-panel-tint);
+  box-shadow: var(--sx-hard);
+}
+html[data-skin-comp="sanctum"] .af-sidebar-label {
+  font: 600 10px/1 var(--sx-mono);
+  letter-spacing: 0.12em;
+  color: var(--sx-steel-deep);
+  margin-bottom: 7px;
+}
+html[data-skin-comp="sanctum"] .af-select.af-select-agent {
+  padding: 7px 26px 7px 9px;
+  font-size: 12.5px;
+  background-position: right 8px center;
+  text-overflow: ellipsis;
+}
+html[data-skin-comp="sanctum"] .af-api-badge {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--sx-line);
+  font: 600 10px/1.2 var(--sx-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sx-steel-deep);
+}
+html[data-skin-comp="sanctum"] .af-api-badge > span:last-child {
+  flex: 1 1 100%;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  color: var(--sx-ink-2);
+}
+html[data-skin-comp="sanctum"] .af-dot { border-radius: 0; }
+html[data-skin-comp="sanctum"] .af-dot.is-ok { box-shadow: 0 0 0 2px var(--sx-ok-wash); }
+
+@media (min-width: 769px) {
+  html[data-skin-comp="sanctum"][data-sidebar-collapsed="1"] .af-sidebar { padding: 0 0 12px; }
+  html[data-skin-comp="sanctum"][data-sidebar-collapsed="1"] .af-brand {
+    padding: 12px 0 10px;
+    margin-bottom: 12px;
+  }
+  html[data-skin-comp="sanctum"][data-sidebar-collapsed="1"] .af-nav { padding: 0 8px; }
+  html[data-skin-comp="sanctum"][data-sidebar-collapsed="1"] .af-nav-link { padding: 10px 8px; }
+  html[data-skin-comp="sanctum"][data-sidebar-collapsed="1"] .af-sidebar-agent {
+    margin: auto 8px 0;
+    padding: 10px 0;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  html[data-skin-comp="sanctum"][data-sidebar-collapsed="1"] .af-api-badge {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* ---------- Typography ---------- */
+html[data-skin-comp="sanctum"] .af-main h1,
+html[data-skin-comp="sanctum"] .af-main h2,
+html[data-skin-comp="sanctum"] .chat-header-name {
+  font-family: var(--sx-display);
+  color: var(--sx-steel-ink);
+}
+html[data-skin-comp="sanctum"] .af-main h1 { letter-spacing: -0.02em; }
+html[data-skin-comp="sanctum"] .af-eyebrow,
+html[data-skin-comp="sanctum"] .af-section-title,
+html[data-skin-comp="sanctum"] .af-stat-label,
+html[data-skin-comp="sanctum"] .af-danger-label,
+html[data-skin-comp="sanctum"] .af-tool-group-header {
+  font-family: var(--sx-mono);
+  letter-spacing: 0.12em;
+}
+html[data-skin-comp="sanctum"] .af-eyebrow { color: var(--sx-steel-soft); }
+html[data-skin-comp="sanctum"] .af-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--sx-steel-deep);
+}
+html[data-skin-comp="sanctum"] .af-section-title::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 3px;
+  background: var(--sx-orange);
+}
+
+/* ---------- Dashboard hero: steel panel bar + medallion ---------- */
+html[data-skin-comp="sanctum"] .af-hero {
+  padding: 0 28px 24px;
+  border-radius: 0;
+  border: var(--sx-bw) solid var(--sx-frame);
+  background: url("../assets/sanctum-logo.svg") no-repeat right 30px bottom 24px / 104px 104px, var(--sx-panel);
+  box-shadow: var(--sx-hard);
+}
+html[data-skin-comp="sanctum"] .af-hero > .af-eyebrow:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -28px 22px;
+  padding: 10px 18px;
+  background: var(--sx-steel);
+  border-bottom: 2px solid var(--sx-orange);
+  color: var(--sx-on-steel);
+  font: 600 11px/1 var(--sx-mono);
+  letter-spacing: 0.14em;
+}
+html[data-skin-comp="sanctum"] .af-hero > .af-eyebrow:first-child::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--sx-orange);
+}
+html[data-skin-comp="sanctum"] .af-hero h1 { font-size: 32px; letter-spacing: -0.022em; }
+html[data-skin-comp="sanctum"] .af-hero .af-lede { color: var(--sx-ink-2); max-width: 62ch; }
+html[data-skin-comp="sanctum"] .af-hero-actions { margin-top: 20px; gap: 12px; }
+
+/* ---------- Buttons: hard-shadow plates with press-in physics ---------- */
+html[data-skin-comp="sanctum"] .af-btn {
+  border-radius: 2px;
+  border: var(--sx-bw) solid var(--sx-frame);
+  background: var(--sx-panel);
+  color: var(--sx-steel-deep);
+  box-shadow: var(--sx-hard-btn);
+  transition: transform 110ms var(--sx-ease), box-shadow 110ms var(--sx-ease), background-color 110ms linear, color 110ms linear, border-color 110ms linear;
+}
+html[data-skin-comp="sanctum"] .af-btn:hover {
+  background: var(--sx-steel-wash);
+  border-color: var(--sx-frame);
+  color: var(--sx-steel-ink);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--sx-hard-btn-up);
+}
+html[data-skin-comp="sanctum"] .af-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--sx-steel-deep);
+}
+html[data-skin-comp="sanctum"] .af-btn:focus-visible {
+  outline: 2px solid var(--sx-focus);
+  outline-offset: 2px;
+  box-shadow: var(--sx-hard-btn);
+}
+html[data-skin-comp="sanctum"] .af-btn-primary,
+html[data-skin-comp="sanctum"] .af-btn-primary:hover {
+  background: var(--sx-orange);
+  border-color: var(--sx-orange-press);
+  color: var(--sx-on-orange);
+}
+html[data-skin-comp="sanctum"] .af-btn-primary { box-shadow: 2px 2px 0 var(--sx-steel-ink); }
+html[data-skin-comp="sanctum"] .af-btn-primary:hover { box-shadow: 3px 3px 0 var(--sx-steel-ink); }
+html[data-skin-comp="sanctum"] .af-btn-primary:active { box-shadow: 0 0 0 var(--sx-steel-ink); }
+html[data-skin-comp="sanctum"] .af-btn-secondary { background: var(--sx-panel); color: var(--sx-steel-deep); }
+html[data-skin-comp="sanctum"] .af-btn-ghost,
+html[data-skin-comp="sanctum"] .af-btn-ghost:hover,
+html[data-skin-comp="sanctum"] .af-btn-ghost:active {
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+html[data-skin-comp="sanctum"] .af-btn-ghost { background: transparent; color: var(--sx-ink-2); }
+html[data-skin-comp="sanctum"] .af-btn-ghost:hover { background: var(--sx-steel-wash); color: var(--sx-steel-ink); }
+html[data-skin-comp="sanctum"] .af-btn-danger,
+html[data-skin-comp="sanctum"] .af-btn-danger:hover {
+  border-color: var(--sx-danger);
+  color: var(--sx-danger);
+}
+html[data-skin-comp="sanctum"] .af-btn-danger { background: var(--sx-panel); box-shadow: 2px 2px 0 var(--sx-danger); }
+html[data-skin-comp="sanctum"] .af-btn-danger:hover {
+  background: color-mix(in srgb, var(--sx-danger) 8%, var(--sx-panel));
+  box-shadow: 3px 3px 0 var(--sx-danger);
+}
+html[data-skin-comp="sanctum"] .af-btn:disabled,
+html[data-skin-comp="sanctum"] .af-btn[disabled] { transform: none; box-shadow: none; }
+
+html[data-skin-comp="sanctum"] .af-nav-toggle {
+  border-radius: 2px;
+  border: var(--sx-bw) solid var(--sx-frame);
+  background: var(--sx-panel);
+  color: var(--sx-steel-deep);
+  box-shadow: var(--sx-hard-btn);
+  transition: transform 110ms var(--sx-ease), box-shadow 110ms var(--sx-ease);
+}
+html[data-skin-comp="sanctum"] .af-nav-toggle:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--sx-steel-deep); }
+
+/* ---------- Forms ---------- */
+html[data-skin-comp="sanctum"] .af-input,
+html[data-skin-comp="sanctum"] .af-select {
+  border-radius: 2px;
+  border: var(--sx-bw) solid var(--sx-line-strong);
+}
+html[data-skin-comp="sanctum"] .af-input:hover,
+html[data-skin-comp="sanctum"] .af-select:hover { border-color: var(--sx-frame); }
+html[data-skin-comp="sanctum"] .af-input:focus,
+html[data-skin-comp="sanctum"] .af-select:focus {
+  border-color: var(--sx-steel-deep);
+  box-shadow: 2px 2px 0 var(--sx-shadow-tint);
+}
+html[data-skin-comp="sanctum"] .af-label { color: var(--sx-steel-deep); }
+html[data-skin-comp="sanctum"] .af-check { border-radius: 2px; border-color: var(--sx-line); }
+html[data-skin-comp="sanctum"] .af-check:hover { border-color: var(--sx-frame); }
+
+/* ---------- Frames: panels, cards, stats ---------- */
+html[data-skin-comp="sanctum"] .af-panel,
+html[data-skin-comp="sanctum"] .af-agent-card,
+html[data-skin-comp="sanctum"] .af-dash-card,
+html[data-skin-comp="sanctum"] .af-stat {
+  border-radius: 0;
+  border: var(--sx-bw) solid var(--sx-frame);
+  background: var(--sx-panel);
+  box-shadow: var(--sx-hard);
+}
+html[data-skin-comp="sanctum"] .af-card,
+html[data-skin-comp="sanctum"] .af-config-block {
+  border-radius: 0;
+  border: 1px solid var(--sx-line);
+}
+html[data-skin-comp="sanctum"] .af-config-block { background: var(--sx-panel-tint); }
+html[data-skin-comp="sanctum"] .af-empty {
+  border-radius: 0;
+  border: var(--sx-bw) dashed var(--sx-line-strong);
+  background: var(--sx-panel-tint);
+}
+html[data-skin-comp="sanctum"] .af-tools-scroll { border-radius: 0; border: var(--sx-bw) solid var(--sx-line-strong); }
+html[data-skin-comp="sanctum"] .af-tool-group-header { background: var(--sx-strip); color: var(--sx-steel-deep); border-bottom-color: var(--sx-line); }
+html[data-skin-comp="sanctum"] .af-tool-server-body .af-tool-server > summary.af-tool-group-header { background: var(--sx-panel-tint); }
+html[data-skin-comp="sanctum"] .af-tool-row { border-bottom-color: var(--sx-strip); }
+html[data-skin-comp="sanctum"] .af-tool-name { color: var(--sx-steel-ink); }
+
+html[data-skin-comp="sanctum"] .af-stat { padding: 0; }
+html[data-skin-comp="sanctum"] .af-stat-label {
+  padding: 8px 14px;
+  background: var(--sx-strip);
+  border-bottom: 1px solid var(--sx-line);
+  font-size: 10.5px;
+  color: var(--sx-steel-deep);
+}
+html[data-skin-comp="sanctum"] .af-stat-value {
+  margin: 0;
+  padding: 12px 14px 14px;
+  font-family: var(--sx-display);
+  color: var(--sx-steel-ink);
+  font-variant-numeric: tabular-nums;
+}
+html[data-skin-comp="sanctum"] .af-stat-value.is-text { margin: 0; padding-top: 15px; font-size: 15px; }
+
+html[data-skin-comp="sanctum"] .af-dash-card,
+html[data-skin-comp="sanctum"] .af-agent-card {
+  transition: transform 110ms var(--sx-ease), box-shadow 110ms var(--sx-ease), border-color 110ms linear;
+}
+html[data-skin-comp="sanctum"] .af-dash-card { color: var(--sx-steel-ink); font-family: var(--sx-display); font-size: 15px; }
+html[data-skin-comp="sanctum"] .af-dash-card .af-muted { font-family: var(--sx-body); color: var(--sx-ink-3); }
+html[data-skin-comp="sanctum"] .af-dash-card:hover,
+html[data-skin-comp="sanctum"] .af-agent-card:hover {
+  background: var(--sx-panel);
+  border-color: var(--sx-steel-deep);
+  color: var(--sx-steel-ink);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--sx-hard-up);
+}
+html[data-skin-comp="sanctum"] .af-dash-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--sx-shadow-tint);
+}
+html[data-skin-comp="sanctum"] .af-dash-icon {
+  border-radius: 0;
+  background: var(--sx-steel-wash);
+  color: var(--sx-steel);
+  border: var(--sx-bw) solid var(--sx-steel);
+  transition: background-color 110ms linear, color 110ms linear, border-color 110ms linear;
+}
+html[data-skin-comp="sanctum"] .af-dash-card:hover .af-dash-icon {
+  background: var(--sx-orange);
+  border-color: var(--sx-orange-press);
+  color: var(--sx-on-orange);
+}
+html[data-skin-comp="sanctum"] .af-agent-card-name { font-family: var(--sx-display); color: var(--sx-steel-ink); }
+html[data-skin-comp="sanctum"] .af-agent-card-name:hover { color: var(--sx-link-hover); }
+
+html[data-skin-comp="sanctum"] .af-agent-head {
+  border-radius: 0;
+  border: var(--sx-bw) solid var(--sx-frame);
+  border-top: 4px solid var(--sx-steel);
+  background: var(--sx-panel);
+  box-shadow: var(--sx-hard);
+}
+
+/* ---------- Tabs, badges, avatars, alerts ---------- */
+html[data-skin-comp="sanctum"] .af-tabs {
+  gap: 3px;
+  padding: 3px;
+  border-radius: 0;
+  border: var(--sx-bw) solid var(--sx-line-strong);
+  background: var(--sx-panel);
+}
+html[data-skin-comp="sanctum"] .af-tab { border-radius: 0; color: var(--sx-ink-2); }
+html[data-skin-comp="sanctum"] .af-tab:hover { background: var(--sx-steel-wash); color: var(--sx-steel-ink); }
+html[data-skin-comp="sanctum"] .af-tab.is-active {
+  background: var(--sx-steel-deep);
+  color: var(--sx-on-steel);
+  box-shadow: none;
+}
+html[data-skin-comp="sanctum"] .af-badge {
+  border-radius: 2px;
+  font-family: var(--sx-mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+html[data-skin-comp="sanctum"] .af-badge-accent {
+  background: var(--sx-steel-wash);
+  border-color: var(--sx-steel);
+  color: var(--sx-steel-deep);
+}
+html[data-skin-comp="sanctum"] .af-avatar {
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--sx-shadow-tint);
+  font-family: var(--sx-display);
+}
+html[data-skin-comp="sanctum"] .af-alert { display: block; border-radius: 0; border-left-width: 4px; line-height: 1.5; }
+html[data-skin-comp="sanctum"] .af-danger { border-radius: 0; }
+html[data-skin-comp="sanctum"] .af-name-chip { border-radius: 2px; }
+
+/* ---------- Tooltips ---------- */
+html[data-skin-comp="sanctum"] .af-tip-btn { border-radius: 2px; border-color: var(--sx-line-strong); }
+html[data-skin-comp="sanctum"] .af-tip-btn[aria-expanded="true"] { background: var(--sx-steel); color: var(--sx-on-steel); }
+html[data-skin-comp="sanctum"] .af-tip-bubble {
+  border-radius: 2px;
+  border: var(--sx-bw) solid var(--sx-frame);
+  box-shadow: var(--sx-hard);
+}
+html[data-skin-comp="sanctum"] .af-tip-bubble::before { border-color: var(--sx-frame); }
+
+/* ---------- Memory / tool editor overlay ---------- */
+html[data-skin-comp="sanctum"] .af-memedit-dialog {
+  border: var(--sx-bw) solid var(--sx-frame);
+  border-top: 4px solid var(--sx-steel);
+  box-shadow: 4px 4px 0 var(--sx-shadow-ink);
+}
+html[data-skin-comp="sanctum"] .af-memedit.is-fullscreen .af-memedit-dialog { border: 0; border-top: 4px solid var(--sx-steel); }
+html[data-skin-comp="sanctum"] .af-memedit-titles h2 { font-family: var(--sx-mono); }
+
+/* ---------- Settings skin picker ---------- */
+html[data-skin-comp="sanctum"] .af-skin-card {
+  border-radius: 0;
+  border: var(--sx-bw) solid var(--sx-line);
+  transition: transform 110ms var(--sx-ease), box-shadow 110ms var(--sx-ease), border-color 110ms linear;
+}
+html[data-skin-comp="sanctum"] .af-skin-card:hover { border-color: var(--sx-frame); }
+html[data-skin-comp="sanctum"] .af-skin-card.is-active {
+  border-color: var(--sx-frame);
+  box-shadow: inset 0 3px 0 var(--sx-orange), var(--sx-hard);
+}
+html[data-skin-comp="sanctum"] .af-skin-card:active { transform: translate(2px, 2px); }
+html[data-skin-comp="sanctum"] .af-skin-swatch { border-radius: 0; border-color: var(--sx-line); }
+html[data-skin-comp="sanctum"] .af-skin-card strong { font-family: var(--sx-display); color: var(--sx-steel-ink); }
+
+/* ---------- Responsive ---------- */
+/* Medallion only where the hero is wide enough to keep it clear of the lede. */
+@media (max-width: 1120px) {
+  html[data-skin-comp="sanctum"] .af-hero { background: var(--sx-panel); }
+}
+@media (max-width: 768px) {
+  html[data-skin-comp="sanctum"] .af-hero { padding: 0 16px 18px; }
+  html[data-skin-comp="sanctum"] .af-hero > .af-eyebrow:first-child { margin: 0 -16px 16px; padding: 9px 14px; letter-spacing: 0.1em; }
+  html[data-skin-comp="sanctum"] .af-hero h1 { font-size: 26px; }
+  html[data-skin-comp="sanctum"] body.nav-open .af-sidebar { box-shadow: 4px 0 0 var(--sx-shadow-tint); }
 }

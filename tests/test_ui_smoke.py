@@ -75,6 +75,7 @@ def test_af_tips_cph_pattern(page):
 def test_skin_picker_applies_data_skin_comp(page):
     page.goto(f"{BASE}/settings.html", wait_until="domcontentloaded")
     assert page.locator("html").get_attribute("data-skin-comp") in {
+        "sanctum",
         "hey",
         "ledger",
         "brutalist",
