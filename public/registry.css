@@ -222,3 +222,38 @@
     max-height: min(60vh, 420px);
   }
 }
+
+/* ==========================================================================
+   SanctumOS skin — registry (tokens from shell.css :root --sx-*)
+   ========================================================================== */
+html[data-skin-comp="sanctum"] .af-reg-status.is-ok { border-color: var(--sx-ok); box-shadow: inset 4px 0 0 var(--sx-ok), var(--sx-hard); }
+html[data-skin-comp="sanctum"] .af-reg-status.is-bad { border-color: var(--sx-danger); box-shadow: inset 4px 0 0 var(--sx-danger), var(--sx-hard); }
+html[data-skin-comp="sanctum"] .af-reg-h2 { font-family: var(--sx-display); color: var(--sx-steel-ink); }
+html[data-skin-comp="sanctum"] #reg-tree > .af-reg-group {
+  border-radius: 0;
+  border: 1px solid var(--sx-line);
+  background: var(--sx-panel-tint);
+}
+html[data-skin-comp="sanctum"] #reg-tree > .af-reg-group > .af-reg-folder {
+  border-radius: 0;
+  background: var(--sx-steel-wash);
+  box-shadow: inset 3px 0 0 var(--sx-steel);
+}
+html[data-skin-comp="sanctum"] .af-reg-folder { color: var(--sx-steel-deep); }
+html[data-skin-comp="sanctum"] .af-reg-folder-name { color: var(--sx-steel-ink); }
+html[data-skin-comp="sanctum"] .af-reg-folder-mark {
+  border-radius: 0;
+  background: var(--sx-orange);
+  box-shadow: none;
+}
+html[data-skin-comp="sanctum"] .af-reg-tree-nest { border-left-color: var(--sx-line-strong); }
+html[data-skin-comp="sanctum"] .af-reg-tree-nest .af-reg-tree-nest { border-left-color: var(--sx-line); }
+html[data-skin-comp="sanctum"] .af-reg-tree-nest > .af-reg-leaf > button::before { background: var(--sx-line-strong); }
+html[data-skin-comp="sanctum"] #reg-tree button { border-radius: 0; }
+html[data-skin-comp="sanctum"] #reg-tree button:hover { background: var(--sx-steel-wash); color: var(--sx-steel-ink); }
+html[data-skin-comp="sanctum"] #reg-tree button.is-active {
+  background: var(--sx-steel-wash);
+  box-shadow: inset 3px 0 0 var(--sx-orange);
+  color: var(--sx-steel-ink);
+}
+html[data-skin-comp="sanctum"] .af-reg-create { border-top-color: var(--sx-line); }

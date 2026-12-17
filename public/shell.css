@@ -3,45 +3,104 @@
  * No Cloud dependency; tokens are ours.
  */
 :root {
-  /* Defaults match Hey (Sanctum default) until skin-boot sets data-skin-comp. */
-  --af-bg: #e9edf3;
-  --af-bg-elevated: #ffffff;
-  --af-bg-surface: #ffffff;
-  --af-bg-raised: #f4f6fa;
-  --af-bg-input: #ffffff;
-  --af-border: rgba(0, 0, 0, 0.18);
-  --af-border-strong: #000000;
-  --af-border-subtle: rgba(0, 0, 0, 0.12);
-  --af-text: #000000;
-  --af-text-muted: #333333;
-  --af-text-dim: #555555;
-  --af-accent: #0047ff;
-  --af-accent-2: #0036cc;
-  --af-accent-strong: #0036cc;
-  --af-accent-dim: #e8f0ff;
-  --af-accent-ring: rgba(0, 71, 255, 0.35);
-  --af-grad: linear-gradient(135deg, #0047ff 0%, #5b8cff 100%);
-  --af-success: #0a7a3e;
-  --af-warn: #8a4b00;
-  --af-danger: #c62828;
+  /* SanctumOS C1+C5 palette (mirrors sanctumos.org sanctum-portal.css).
+     Always defined so any skin, and the Settings swatches, can reference it. */
+  --sx-canvas: #F2F5F7;
+  --sx-panel: #FFFFFF;
+  --sx-panel-tint: #F7F9FA;
+  --sx-strip: #E6ECF0;
+  --sx-steel: #2B5876;
+  --sx-steel-deep: #1E3F55;
+  --sx-steel-ink: #162B38;
+  --sx-steel-soft: #3C6E8F;
+  --sx-steel-wash: #EAF1F5;
+  --sx-on-steel: #FFFFFF;
+  --sx-on-steel-muted: #C9D8E2;
+  --sx-line: #CBD5DC;
+  --sx-line-strong: #6F8494;
+  --sx-frame: #2B5876;
+  --sx-shadow-tint: #C3D0DA;
+  --sx-shadow-ink: #0F1B24;
+  --sx-ink: #1A2730;
+  --sx-ink-2: #3A4C58;
+  --sx-ink-3: #56697A;
+  --sx-link: #176F94;
+  --sx-link-hover: #B85605;
+  --sx-orange: #E16E0A;
+  --sx-orange-press: #C45F08;
+  --sx-on-orange: #1A1006;
+  --sx-amber: #FFB066;
+  --sx-amber-wash: #FFF6EC;
+  --sx-amber-line: #E9A45C;
+  --sx-amber-ink: #8F4404;
+  --sx-teal: #1C80AA;
+  --sx-teal-wash: #E3F1F7;
+  --sx-code-bg: #0F1B24;
+  --sx-code-ink: #E8EEF2;
+  --sx-code-line: #2A3B48;
+  --sx-code-pill: #EEF3F6;
+  --sx-ok: #1E6B45;
+  --sx-ok-wash: #ECF6F0;
+  --sx-danger: #8A2A22;
+  --sx-focus: #1E3F55;
+  --sx-focus-on-dark: #FFB066;
+  --sx-scrim: rgba(22, 43, 56, 0.55);
+  --sx-ring: rgba(43, 88, 118, 0.3);
+  --sx-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --sx-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sx-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sx-bw: 1.5px;
+  --sx-hard: 3px 3px 0 var(--sx-shadow-tint);
+  --sx-hard-up: 4px 4px 0 var(--sx-shadow-tint);
+  --sx-hard-btn: 2px 2px 0 var(--sx-steel-deep);
+  --sx-hard-btn-up: 3px 3px 0 var(--sx-steel-deep);
+  --sx-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Neutral helpers shared by every skin (were literals in rules below). */
+  --af-on-accent: #ffffff;
+  --af-logo-bg: #ffffff;
+  --af-scrim: rgba(0, 0, 0, 0.55);
+  --af-pop-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+
+  /* Defaults match the Sanctum skin (default) so there is no flash before skin-boot runs. */
+  --af-bg: var(--sx-canvas);
+  --af-bg-elevated: var(--sx-panel);
+  --af-bg-surface: var(--sx-panel);
+  --af-bg-raised: var(--sx-panel-tint);
+  --af-bg-input: var(--sx-panel);
+  --af-border: var(--sx-line);
+  --af-border-strong: var(--sx-frame);
+  --af-border-subtle: var(--sx-strip);
+  --af-text: var(--sx-ink);
+  --af-text-muted: var(--sx-ink-2);
+  --af-text-dim: var(--sx-ink-3);
+  --af-accent: var(--sx-steel);
+  --af-accent-2: var(--sx-teal);
+  --af-accent-strong: var(--sx-steel-deep);
+  --af-accent-dim: var(--sx-steel-wash);
+  --af-accent-ring: var(--sx-ring);
+  --af-grad: linear-gradient(var(--sx-orange), var(--sx-orange));
+  --af-success: var(--sx-ok);
+  --af-warn: var(--sx-amber-ink);
+  --af-danger: var(--sx-danger);
   --af-sidebar-w: 236px;
-  --af-radius: 12px;
-  --af-radius-sm: 8px;
-  --af-radius-lg: 16px;
-  --af-shadow: 2px 2px 0 rgba(0, 0, 0, 0.12);
-  --af-shadow-lg: 3px 3px 0 rgba(0, 0, 0, 0.14);
-  --af-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --af-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --af-sidebar-bg: #ffffff;
-  --af-hover-wash: rgba(0, 0, 0, 0.05);
-  --af-code-bg: #eef2f8;
-  --af-code-fg: #001a66;
-  --af-link-hover: #002bb8;
-  --af-scrollbar: rgba(0, 0, 0, 0.25);
-  --af-brand-mark-fg: #ffffff;
-  --af-header-bg: rgba(255, 255, 255, 0.88);
-  --af-pre-bg: #f4f6fa;
-  --af-pre-fg: #0b1020;
+  --af-radius: 2px;
+  --af-radius-sm: 2px;
+  --af-radius-lg: 3px;
+  --af-shadow: var(--sx-hard);
+  --af-shadow-lg: var(--sx-hard-up);
+  --af-font: var(--sx-body);
+  --af-mono: var(--sx-mono);
+  --af-sidebar-bg: var(--sx-panel);
+  --af-hover-wash: var(--sx-steel-wash);
+  --af-code-bg: var(--sx-code-pill);
+  --af-code-fg: var(--sx-steel-deep);
+  --af-link-hover: var(--sx-link-hover);
+  --af-scrollbar: var(--sx-line-strong);
+  --af-brand-mark-fg: var(--sx-on-orange);
+  --af-header-bg: var(--sx-panel);
+  --af-pre-bg: var(--sx-code-bg);
+  --af-pre-fg: var(--sx-code-ink);
   --af-glow-a: transparent;
   --af-glow-b: transparent;
 
@@ -55,9 +114,9 @@
   --ade-text: var(--af-text);
   --ade-text-muted: var(--af-text-muted);
   --ade-text-dim: var(--af-text-dim);
-  --ade-link: var(--af-accent-2);
-  --ade-user-bubble: #e8f0ff;
-  --ade-user-border: #0047ff;
+  --ade-link: var(--sx-link);
+  --ade-user-bubble: var(--sx-steel-wash);
+  --ade-user-border: var(--sx-steel);
 }
 
 * { box-sizing: border-box; }
@@ -142,7 +201,7 @@ code {
   border-radius: 8px;
   display: block;
   object-fit: cover;
-  background: #fff;
+  background: var(--af-logo-bg);
   box-shadow: var(--af-shadow);
   flex-shrink: 0;
 }
@@ -313,6 +372,9 @@ code {
   color: var(--af-text-dim);
   min-width: 0;
 }
+.af-api-badge > .af-tip { flex: 0 0 auto; }
+.af-api-badge > .af-tip span { overflow: visible; }
+.af-api-badge > span:last-child { flex: 1 1 auto; min-width: 0; }
 .af-api-badge span {
   color: var(--af-text-muted);
   overflow: hidden;
@@ -342,7 +404,7 @@ code {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--af-scrim);
   backdrop-filter: blur(2px);
   z-index: 40;
   border: none;
@@ -438,7 +500,7 @@ code {
 .af-tip-btn[aria-expanded="true"] {
   opacity: 1;
   background: var(--af-accent);
-  color: #fff;
+  color: var(--af-on-accent);
   border-color: transparent;
 }
 .af-tip-bubble {
@@ -453,7 +515,7 @@ code {
   border: 1px solid var(--af-border);
   background: var(--af-bg-surface);
   color: var(--af-text);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--af-pop-shadow);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.45;
@@ -465,7 +527,7 @@ code {
   position: fixed;
   z-index: 120;
   margin: 0;
-  max-width: min(320px, calc(100vw - 24px));
+  max-width: min(320px, calc(100% - 24px)); /* fixed: % resolves against the viewport */
 }
 .af-tip-bubble::before {
   content: "";
@@ -562,7 +624,7 @@ html[data-skin-comp="brutalist"] .af-tip-btn {
   flex-shrink: 0;
   font-weight: 700;
   font-size: 15px;
-  color: #fff;
+  color: var(--af-on-accent);
   background: linear-gradient(135deg, hsl(var(--h) 65% 38%), hsl(calc(var(--h) + 40) 65% 30%));
   box-shadow: 0 4px 14px hsl(var(--h) 70% 40% / 0.35);
   text-transform: uppercase;
@@ -1174,7 +1236,7 @@ body.af-memedit-open { overflow: hidden; }
   align-items: stretch;
   justify-content: stretch;
   padding: 20px 24px;
-  background: color-mix(in srgb, #000 55%, transparent);
+  background: var(--af-scrim);
 }
 .af-memedit.is-open { display: flex; }
 .af-memedit[hidden] { display: none !important; }

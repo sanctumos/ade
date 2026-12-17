@@ -25,8 +25,8 @@
     upload: svgIcon('<path d="M12 21V9M7 13l5-5 5 5"/><path d="M5 3h14"/>'),
     chevron: svgIcon('<path d="m6 9 6 6 6-6"/>'),
     arrow: svgIcon('<path d="M5 12h14M13 6l6 6-6 6"/>'),
-    panelCollapse: svgIcon('<path d="M15 18l-6-6 6-6"/><path d="M9 4v16"/>'),
-    panelExpand: svgIcon('<path d="M9 18l6-6-6-6"/><path d="M15 4v16"/>'),
+    panelCollapse: svgIcon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 9l-3 3 3 3"/>'),
+    panelExpand: svgIcon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9l3 3-3 3"/>'),
     registry: svgIcon('<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/>')
   };
 
@@ -142,8 +142,9 @@
   var STORAGE_SIDEBAR = 'af-sidebar-collapsed';
   var STORAGE_CHAT_WIRE = 'ade_chat_wire_mode';
   var STORAGE_CHAT_BROCA_USER = 'ade_chat_broca_user';
-  var SKIN_SLUGS = ['hey', 'ledger', 'brutalist', 'obsidian'];
+  var SKIN_SLUGS = ['sanctum', 'hey', 'ledger', 'brutalist', 'obsidian'];
   var SKIN_LABELS = {
+    sanctum: 'SanctumOS',
     hey: 'HEY Bold',
     ledger: 'Ledger & Ink',
     brutalist: 'Brutalist Signal',
@@ -186,13 +187,13 @@
 
   function normalizeSkinSlug(slug) {
     var s = String(slug || '').toLowerCase().trim();
-    return SKIN_SLUGS.indexOf(s) >= 0 ? s : 'hey';
+    return SKIN_SLUGS.indexOf(s) >= 0 ? s : 'sanctum';
   }
   function getSkin() {
     try {
       return normalizeSkinSlug(localStorage.getItem(STORAGE_SKIN));
     } catch (e) {
-      return 'hey';
+      return 'sanctum';
     }
   }
   function setSkin(slug) {
